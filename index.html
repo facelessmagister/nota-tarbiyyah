@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Fahm — Kefahaman yang Mendalam</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Naskh+Arabic:wght@400;500;600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --sand:#F7F3ED;--sand2:#EDE7DC;--sand3:#DDD5C8;
+  --ink:#1A1714;--ink2:#46413B;--ink3:#78726A;
+  --gold:#A97230;--gold2:#C9923E;--gold3:#E8C07A;--gold4:#F5E8CA;
+  --teal:#0D6650;--teal2:#1B9870;--teal3:#DFF2EB;
+  --coral:#8F3519;--coral2:#F2BBA8;
+}
+body{font-family:'Raleway',sans-serif;background:var(--sand);color:var(--ink);padding:1.5rem 1rem 3rem;}
+.dash{max-width:720px;margin:0 auto;}
+
+/* HERO */
+.hero{text-align:center;padding:2rem 1rem 1rem;}
+.hero-ar{font-family:'Noto Naskh Arabic',serif;font-size:3.2rem;color:var(--gold);line-height:1.15;margin-bottom:0.2rem;}
+.hero-en{font-family:'Lora',serif;font-size:0.95rem;color:var(--ink3);font-style:italic;margin-bottom:0.3rem;}
+.hero-title{font-size:1.05rem;font-weight:600;color:var(--ink);margin-bottom:0.25rem;letter-spacing:0.01em;}
+.hero-sub{font-size:0.66rem;color:var(--ink3);letter-spacing:0.13em;text-transform:uppercase;}
+.divider{display:flex;align-items:center;gap:10px;margin:1.2rem auto 0;max-width:280px;}
+.dline{flex:1;height:0.5px;background:var(--gold3);}
+.dgem{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+
+/* SECTION LABEL */
+.sec{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:1.6rem 0 0.8rem;}
+
+/* AYAH CARD */
+.ayah-card{background:#fff;border:0.5px solid #DDD5C8;border-radius:14px;padding:1.3rem 1.4rem;margin-bottom:0.85rem;}
+.ayah-ar{font-family:'Noto Naskh Arabic',serif;font-size:1.45rem;color:var(--ink);line-height:1.9;text-align:right;direction:rtl;margin-bottom:0.9rem;padding-bottom:0.9rem;border-bottom:0.5px solid var(--sand2);}
+.ayah-bm{font-family:'Lora',serif;font-size:0.82rem;color:var(--ink2);line-height:1.65;font-style:italic;margin-bottom:0.6rem;}
+.ayah-ref{font-size:0.62rem;color:var(--gold);letter-spacing:0.09em;font-weight:600;}
+.ayah-note{font-size:0.68rem;color:var(--ink3);margin-top:0.35rem;line-height:1.5;}
+
+/* HADITH CARD */
+.hadith-card{border-left:3px solid var(--gold);background:var(--sand2);border-radius:0 10px 10px 0;padding:0.9rem 1.1rem;margin-bottom:0.85rem;}
+.hadith-ar{font-family:'Noto Naskh Arabic',serif;font-size:1.2rem;color:var(--ink);line-height:1.85;text-align:right;direction:rtl;margin-bottom:0.6rem;}
+.hadith-bm{font-family:'Lora',serif;font-size:0.8rem;color:var(--ink2);line-height:1.6;font-style:italic;margin-bottom:0.4rem;}
+.hadith-ref{font-size:0.62rem;color:var(--gold);letter-spacing:0.08em;font-weight:600;}
+
+/* SEQUENCE */
+.sequence{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;border-radius:12px;overflow:hidden;border:0.5px solid #DDD5C8;margin-bottom:0.85rem;}
+.seq-step{background:#fff;padding:1rem 0.4rem;text-align:center;}
+.seq-step:nth-child(1){background:var(--sand);}
+.seq-step:nth-child(5){background:var(--teal3);}
+.seq-lbl{font-size:0.56rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:0.25rem;}
+.seq-bm{font-size:0.75rem;font-weight:600;color:var(--ink);}
+.seq-ar{font-family:'Noto Naskh Arabic',serif;font-size:1rem;color:var(--gold);display:block;margin-top:0.12rem;}
+.seq-arrow{display:flex;align-items:center;justify-content:center;background:#fff;color:var(--gold3);font-size:0.85rem;padding:0 0.2rem;}
+/* DISTINCTION TABLE */
+.distinction{display:grid;grid-template-columns:1fr auto 1fr;border-radius:12px;overflow:hidden;border:0.5px solid #DDD5C8;margin-bottom:0.85rem;}
+.dist-col{padding:1.1rem 1.2rem;}
+.dist-col.light{background:#fff;}
+.dist-col.dark{background:var(--ink);}
+.dist-mid{background:var(--sand2);display:flex;align-items:center;justify-content:center;padding:0 0.7rem;}
+.dist-vs{font-family:'Lora',serif;font-size:0.82rem;font-style:italic;color:var(--ink3);}
+.dist-head{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:0.6rem;}
+.dist-head.l{color:var(--ink3);}
+.dist-head.g{color:var(--gold2);}
+.dist-item{font-family:'Lora',serif;font-size:0.77rem;padding:0.22rem 0;border-bottom:0.5px solid #F0E8DC;line-height:1.5;color:var(--ink2);}
+.dist-item:last-child{border:none;}
+.dist-item.w{color:rgba(255,255,255,0.72);border-color:rgba(255,255,255,0.1);}
+
+/* QUOTE */
+.quote-block{background:var(--ink);border-radius:14px;padding:1.5rem 1.6rem;margin-bottom:0.85rem;position:relative;overflow:hidden;}
+.qmark{font-family:'Lora',serif;font-size:5.5rem;color:var(--gold);opacity:0.12;line-height:0.65;position:absolute;top:0.8rem;left:1.3rem;}
+.qtext{font-family:'Lora',serif;font-size:0.88rem;color:rgba(255,255,255,0.88);line-height:1.75;position:relative;z-index:1;font-style:italic;}
+.qattr{font-size:0.64rem;color:var(--gold2);letter-spacing:0.08em;margin-top:0.7rem;text-align:right;}
+
+/* TWO PATHS */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.85rem;}
+.path-card{border-radius:11px;padding:1rem 1.1rem;}
+.path-card.marah{background:var(--coral2);border:0.5px solid #EAA88E;}
+.path-card.sesat{background:var(--teal3);border:0.5px solid #9FD8C0;}
+.path-head{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;margin-bottom:0.5rem;}
+.path-card.marah .path-head{color:var(--coral);}
+.path-card.sesat .path-head{color:var(--teal);}
+.path-body{font-family:'Lora',serif;font-size:0.79rem;line-height:1.58;}
+.path-card.marah .path-body{color:#6A2010;}
+.path-card.sesat .path-body{color:#084D3B;}
+
+/* FOUR ROLES */
+.four-roles{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.85rem;}
+.role-card{background:#fff;border:0.5px solid #DDD5C8;border-radius:10px;padding:1rem 1.1rem;}
+.role-num{font-family:'Lora',serif;font-size:1.9rem;color:var(--sand3);font-weight:500;line-height:1;margin-bottom:0.4rem;}
+.role-title{font-size:0.72rem;font-weight:600;color:var(--teal);margin-bottom:0.28rem;}
+.role-desc{font-size:0.71rem;color:var(--ink3);line-height:1.5;}
+
+/* SCHOLAR QUOTES */
+.scholars{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.85rem;}
+.scholar-card{background:#fff;border:0.5px solid #DDD5C8;border-radius:10px;padding:0.9rem 1rem;}
+.scholar-q{font-family:'Lora',serif;font-size:0.76rem;color:var(--ink2);line-height:1.6;font-style:italic;margin-bottom:0.4rem;}
+.scholar-name{font-size:0.6rem;color:var(--gold);letter-spacing:0.07em;font-weight:600;}
+
+/* STEPS */
+.step-row{display:flex;gap:0.85rem;align-items:flex-start;padding:0.9rem 1.1rem;background:#fff;border:0.5px solid #DDD5C8;border-radius:9px;margin-bottom:0.5rem;}
+.step-num{font-family:'Lora',serif;font-size:1.1rem;color:var(--gold2);font-weight:500;min-width:1.4rem;padding-top:0.05rem;}
+.step-title{font-size:0.79rem;font-weight:600;color:var(--ink);margin-bottom:0.18rem;}
+.step-desc{font-size:0.71rem;color:var(--ink3);line-height:1.5;}
+
+/* BANNER */
+.banner{background:var(--teal);border-radius:12px;padding:1.1rem 1.4rem;margin-bottom:0.85rem;}
+.banner-text{font-family:'Lora',serif;font-size:0.83rem;color:rgba(255,255,255,0.9);line-height:1.6;font-style:italic;margin-bottom:0.3rem;}
+.banner-attr{font-size:0.63rem;color:rgba(255,255,255,0.52);letter-spacing:0.06em;}
+/* CLOSING */
+.closing{background:var(--gold4);border:0.5px solid var(--gold3);border-radius:14px;padding:1.3rem 1.5rem;text-align:center;margin-bottom:0.85rem;}
+.closing-ar{font-family:'Noto Naskh Arabic',serif;font-size:1.25rem;color:var(--gold);line-height:1.8;margin-bottom:0.5rem;}
+.closing-text{font-family:'Lora',serif;font-size:0.83rem;color:var(--ink2);line-height:1.65;font-style:italic;}
+
+/* FOOTER */
+.footer{text-align:center;padding:1.2rem 0 0;border-top:0.5px solid #DDD5C8;}
+.footer-text{font-size:0.62rem;color:var(--ink3);letter-spacing:0.07em;}
+</style>
+</head>
+<body>
+<div class="dash">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-ar">الفَهم</div>
+    <div class="hero-en">Al-Fahm — Deep Understanding</div>
+    <div class="hero-title">Kefahaman Mendalam sebagai Asas Tindakan Islam</div>
+    <div class="hero-sub">Tiang Pertama Aktivis Islam · Dr. Yusuf Al-Qardhawi</div>
+    <div class="divider"><div class="dline"></div><div class="dgem"></div><div class="dline"></div></div>
+  </div>
+
+  <!-- APAKAH AL-FAHM -->
+  <div class="sec">Apakah Al-Fahm?</div>
+  <div class="ayah-card" style="background:var(--sand2);border-color:var(--sand3);">
+    <p style="font-size:0.8rem;color:var(--ink2);line-height:1.65;">Hassan Al-Banna secara sengaja meletakkan <strong>Al-Fahm</strong> — kefahaman yang mendalam dan menusuk — sebagai tiang pertama daripada dua puluh prinsipnya untuk aktivis Islam. Dr. Yusuf Al-Qardhawi menjelaskan bahawa Al-Fahm dipilih secara khusus berbanding perkataan yang lebih mudah, <em>Al-Ilm</em> (pengetahuan). Al-Ilm bermakna memiliki maklumat, manakala Al-Fahm bermakna benar-benar menghayati dan memahaminya — jenis kefahaman yang mengubah hati, membimbing akal, dan membentuk tindakan.</p>
+  </div>
+
+  <!-- URUTAN AL-QURAN -->
+  <div class="sec">Urutan Al-Quran · Surah Al-Hajj 22:54</div>
+  <div class="ayah-card">
+    <div class="ayah-ar">وَلِيَعْلَمَ ٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ أَنَّهُ ٱلْحَقُّ مِن رَّبِّكَ فَيُؤْمِنُوا۟ بِهِۦ فَتُخْبِتَ لَهُۥ قُلُوبُهُمْ ۗ وَإِنَّ ٱللَّهَ لَهَادِ ٱلَّذِينَ ءَامَنُوٓا۟ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ</div>
+    <div class="ayah-bm">"Dan supaya orang-orang yang diberi ilmu pengetahuan mengetahui bahawa Al-Quran itulah yang benar dari Tuhanmu, lalu mereka beriman kepadanya, sehingga tunduk patuh hati mereka kepadanya. Dan sesungguhnya Allah sentiasa memberi petunjuk kepada orang-orang yang beriman ke jalan yang lurus."</div>
+    <div class="ayah-ref">Surah Al-Hajj [22]: 54</div>
+    <div class="ayah-note">Huruf <em>fa'</em> dalam ayat ini menunjukkan urutan berturutan — apabila seseorang benar-benar mengetahui, dia tidak dapat tidak beriman; dan apabila benar-benar beriman, hatinya tunduk. Ini adalah asas Al-Fahm.</div>
+  </div>
+
+  <div class="sequence">
+    <div class="seq-step">
+      <div class="seq-lbl">Pertama</div>
+      <div class="seq-bm">Ilmu<span class="seq-ar">علم</span></div>
+    </div>
+    <div class="seq-arrow">→</div>
+    <div class="seq-step">
+      <div class="seq-lbl">Kemudian</div>
+      <div class="seq-bm">Iman<span class="seq-ar">إيمان</span></div>
+    </div>
+    <div class="seq-arrow">→</div>
+    <div class="seq-step">
+      <div class="seq-lbl">Kemudian</div>
+      <div class="seq-bm">Tunduk<span class="seq-ar">خشوع</span></div>
+    </div>
+  </div>
+
+  <!-- ILMU SEBELUM AMAL -->
+  <div class="sec">Ilmu Sebelum Amal · Surah Muhammad 47:19</div>
+  <div class="ayah-card">
+    <div class="ayah-ar">فَٱعْلَمْ أَنَّهُۥ لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَٱسْتَغْفِرْ لِذَنۢبِكَ وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ ۗ وَٱللَّهُ يَعْلَمُ مُتَقَلَّبَكُمْ وَمَثْوَىٰكُمْ</div>
+    <div class="ayah-bm">"Maka ketahuilah bahawa sesungguhnya tidak ada tuhan yang berhak disembah melainkan Allah, dan mohonlah keampunan atas dosamu dan dosa orang-orang mukmin lelaki dan perempuan. Dan Allah mengetahui tempat kamu bergerak dan tempat kamu tinggal."</div>
+<div class="ayah-ref">Surah Muhammad [47]: 19</div>
+    <div class="ayah-note">Perintah <em>fa'lam</em> (ketahuilah!) mendahului perintah beristighfar — suatu ibadah. Ini menunjukkan bahawa walaupun ibadah memerlukan kefahaman untuk sah dan bermanfaat. Imam Al-Bukhari membuka babnya tentang ilmu dengan kata-kata: <em>"Ilmu sebelum percakapan dan amal."</em></div>
+  </div>
+
+  <!-- AL-FAHM VS AL-ILM -->
+  <div class="sec">Al-Fahm vs Al-Ilm — Perbezaan yang Kritikal</div>
+  <div class="distinction">
+    <div class="dist-col light">
+      <div class="dist-head l">Al-Ilm · العلم</div>
+      <div class="dist-item">Memiliki maklumat</div>
+      <div class="dist-item">Diriwayatkan (riwayah)</div>
+      <div class="dist-item">Boleh kekal teori</div>
+      <div class="dist-item">Dihafal secara mekanikal</div>
+    </div>
+    <div class="dist-mid"><span class="dist-vs">lawan</span></div>
+    <div class="dist-col dark">
+      <div class="dist-head g">Al-Fahm · الفهم</div>
+      <div class="dist-item w">Menghayati hikmah di sebaliknya</div>
+      <div class="dist-item w">Difahami (dirayah)</div>
+      <div class="dist-item w">Mengubah akhlak dan tindakan</div>
+      <div class="dist-item w">Memerlukan tadabbur dan niat</div>
+    </div>
+  </div>
+
+  <!-- HADITH FIQH -->
+  <div class="sec">Hadith tentang Al-Fiqh</div>
+  <div class="hadith-card">
+    <div class="hadith-ar">مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ</div>
+    <div class="hadith-bm">"Sesiapa yang Allah kehendaki kebaikan baginya, Allah akan kurniakan kefahaman mendalam (fiqh) dalam agama."</div>
+    <div class="hadith-ref">HR. Muttafaq 'Alaih — Sahih Al-Bukhari (No. 71), Sahih Muslim · Diriwayatkan oleh Mu'awiyah bin Abi Sufyan (r.a.)</div>
+  </div>
+
+  <!-- BAHAYA BERTINDAK TANPA FAHAMAN -->
+  <div class="sec">Bahaya Bertindak Tanpa Kefahaman · Surah Al-Kahfi 18:103–104</div>
+  <div class="ayah-card">
+    <div class="ayah-ar">قُلْ هَلْ نُنَبِّئُكُم بِٱلْأَخْسَرِينَ أَعْمَٰلًا ۝ ٱلَّذِينَ ضَلَّ سَعْيُهُمْ فِى ٱلْحَيَوٰةِ ٱلدُّنْيَا وَهُمْ يَحْسَبُونَ أَنَّهُمْ يُحْسِنُونَ صُنْعًا</div>
+    <div class="ayah-bm">"Katakanlah: Mahukah Kami khabarkan kepada kamu tentang orang-orang yang paling rugi amal perbuatannya? Iaitu orang-orang yang telah sia-sia usaha mereka dalam kehidupan dunia, sedangkan mereka menyangka bahawa mereka berbuat dengan sebaik-baiknya."</div>
+    <div class="ayah-ref">Surah Al-Kahfi [18]: 103–104</div>
+    <div class="ayah-note">Pelajaran paling sobering dalam bab ini berkenaan Khawarij — golongan yang amat tekun beribadah namun tiada kefahaman yang mendalam. Mereka membaca Al-Quran sehingga suara serak, berpuasa dengan banyak, dan bersembahyang lama hingga malam. Namun kekurangan pemahaman mereka menyebabkan mereka menumpahkan darah orang Islam dan mengkafirkan orang beriman.</div>
+  </div>
+
+  <!-- KATA-KATA ULAMA -->
+  <div class="sec">Kata-Kata Ulama</div>
+  <div class="scholars">
+    <div class="scholar-card">
+      <div class="scholar-q">"Orang yang beramal tanpa ilmu mendatangkan lebih banyak kemudaratan daripada manfaat."</div>
+      <div class="scholar-name">— Sayyiduna Umar bin Abdul Aziz (r.a.)</div>
+    </div>
+    <div class="scholar-card">
+      <div class="scholar-q">"Orang yang beramal tanpa ilmu adalah seperti musafir tanpa jalan, arah, atau destinasi — lebih banyak bahaya daripada manfaat."</div>
+      <div class="scholar-name">— Imam Hassan Al-Basri (r.a.)</div>
+    </div>
+  </div>
+
+  <!-- DUA JALAN BERBAHAYA -->
+  <div class="sec">Dua Jalan Berbahaya · Ibnul Qayyim Al-Jawziyyah</div>
+  <div class="paths">
+    <div class="path-card marah">
+      <div class="path-head">Jalan orang yang dimurkai</div>
+      <div class="path-body">Mereka mengetahui kebenaran tetapi motivasi mereka rosak — mereka tidak mengamalkannya dengan ikhlas.</div>
+    </div>
+    <div class="path-card sesat">
+      <div class="path-head">Jalan orang yang sesat</div>
+      <div class="path-body">Mereka bertindak dengan penuh semangat, tetapi berdasarkan keyakinan yang salah — kefahaman mereka tersilap.</div>
+    </div>
+  </div>
+<div class="quote-block">
+    <div class="qmark">"</div>
+    <div class="qtext">Kefahaman yang benar dan niat yang baik adalah dua anugerah terbesar yang Allah kurniakan kepada hamba-Nya. Tiada anugerah yang lebih tinggi atau lebih sempurna daripada kedua-duanya bersama. Keduanya adalah pembawa dan penegak Islam.</div>
+    <div class="qattr">— Ibnul Qayyim Al-Jawziyyah, dalam huraiannya tentang hikmah ilahi</div>
+  </div>
+
+  <!-- EMPAT PERANAN ILMU -->
+  <div class="sec">Empat Peranan Penting Ilmu</div>
+  <div class="four-roles">
+    <div class="role-card">
+      <div class="role-num">01</div>
+      <div class="role-title">Membezakan hak daripada batil</div>
+      <div class="role-desc">Memisahkan akidah yang benar daripada yang sesat melalui kerangka dalil dan prinsip Islam.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-num">02</div>
+      <div class="role-title">Menentukan halal dan haram</div>
+      <div class="role-desc">Halal daripada haram, sunnah daripada bid'ah — setiap hukum bersandarkan kefahaman.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-num">03</div>
+      <div class="role-title">Menentukan kewajipan agama</div>
+      <div class="role-desc">Mendedahkan peringkat: fardhu 'ain vs fardhu kifayah, wajib vs mustahab, makruh vs haram.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-num">04</div>
+      <div class="role-title">Membolehkan hukuman yang adil</div>
+      <div class="role-desc">Melengkapkan mukmin menilai situasi secara adil — bebas daripada kezaliman, ifrath, atau tafrith.</div>
+    </div>
+  </div>
+
+  <!-- SURAH AT-TAUBAH -->
+  <div class="sec">Kewajipan Memahami Agama · Surah At-Taubah 9:122</div>
+  <div class="ayah-card">
+    <div class="ayah-ar">وَمَا كَانَ ٱلْمُؤْمِنُونَ لِيَنفِرُوا۟ كَآفَّةً ۚ فَلَوْلَا نَفَرَ مِن كُلِّ فِرْقَةٍ مِّنْهُمْ طَآئِفَةٌ لِّيَتَفَقَّهُوا۟ فِى ٱلدِّينِ وَلِيُنذِرُوا۟ قَوْمَهُمْ إِذَا رَجَعُوٓا۟ إِلَيْهِمْ لَعَلَّهُمْ يَحْذَرُونَ</div>
+    <div class="ayah-bm">"Dan tidaklah sepatutnya orang-orang mukmin itu keluar semuanya (ke medan perang). Maka mengapa tidak keluar dari tiap-tiap golongan di antara mereka sekumpulan orang agar mereka (yang tinggal) mempelajari (secara mendalam) agama, dan supaya mereka memberi peringatan kepada kaumnya apabila mereka telah kembali kepada mereka, mudah-mudahan kaumnya itu berhati-hati."</div>
+    <div class="ayah-ref">Surah At-Taubah [9]: 122</div>
+    <div class="ayah-note">Al-Quran menggunakan perkataan <em>yatafaqqahu</em> (التفقه) — bukan sekadar <em>yata'allamuна</em> (belajar) — memberikan isyarat jelas bahawa membaca sahaja tidak mencukupi. Fiqh di sini bermaksud memahami agama secara mendalam, bukan sekadar memiliki maklumatnya.</div>
+  </div>
+
+  <!-- PETA JALAN PRAKTIKAL -->
+  <div class="sec">Peta Jalan Amali Anda</div>
+
+  <div class="step-row">
+    <div class="step-num">1</div>
+    <div>
+      <div class="step-title">Tetapkan urutan yang betul</div>
+      <div class="step-desc">Tuntut ilmu sebelum sebarang tindakan atau komitmen besar. Tanya: Adakah saya faham perkara ini dari perspektif syariah?</div>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">2</div>
+    <div>
+      <div class="step-title">Kejar dirayah, bukan sekadar riwayah</div>
+      <div class="step-desc">Bagi setiap ilmu yang diperoleh, tanya: Apa maksudnya? Mengapa ia penting? Bagaimana ia berlaku dalam hidupku? Jangan berpuas hati dengan sekadar mengumpul petikan.</div>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">3</div>
+    <div>
+      <div class="step-title">Jadikan ilmu amalan harian</div>
+      <div class="step-desc">Peruntukkan masa tetap setiap hari — walaupun 20 minit — untuk pembelajaran Islam yang bertujuan dan tafakkur (renungan).</div>
+    </div>
+</div>
+  <div class="step-row">
+    <div class="step-num">4</div>
+    <div>
+      <div class="step-title">Jauhi corak Khawarij</div>
+      <div class="step-desc">Periksa motivasi secara berkala. Sahkan kefahaman dengan ulama sebelum bertindak atas perasaan agama yang kuat. Ingat: keikhlasan hati tanpa ketepatan kefahaman tidak melindungi dari kesilapan.</div>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">5</div>
+    <div>
+      <div class="step-title">Pohon kurniaan al-fiqh</div>
+      <div class="step-desc">Berdoa secara tetap agar Allah kurniakan kefahaman mendalam dalam agama. Hubungkan setiap ibadah dengan hikmahnya — jangan solat, puasa, atau bersedekah secara mekanikal.</div>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">6</div>
+    <div>
+      <div class="step-title">Ajar dan kongsikan apa yang dipelajari</div>
+      <div class="step-desc">Mulakan halaqah kecil jika mampu. Mengajar mendalamkan kefahaman anda sendiri dengan mendedahkan jurang dalam pengetahuan anda.</div>
+    </div>
+  </div>
+
+  <!-- BANNER -->
+  <div class="banner" style="margin-top:1rem;">
+    <div class="banner-text">"Ilmu lebih dierlukan oleh seseorang daripada makanan dan minuman. Jika seseorang kehilangan makanan, hanya badannya yang binasa. Jika seseorang kehilangan ilmu, jiwanya yang musnah."</div>
+    <div class="banner-attr">— Para ulama salaf, sebagaimana dikutip oleh Dr. Yusuf Al-Qardhawi</div>
+  </div>
+
+  <!-- PENUTUP -->
+  <div class="sec">Penutup</div>
+  <div class="closing">
+    <div class="closing-ar">اللَّهُمَّ أَرِنَا الْحَقَّ حَقًّا وَارْزُقْنَا اتِّبَاعَهُ، وَأَرِنَا الْبَاطِلَ بَاطِلًا وَارْزُقْنَا اجْتِنَابَهُ</div>
+    <div class="closing-text">Al-Fahm bukanlah sekadar bab pertama dalam senarai prinsip. Ia adalah asas tempat setiap tiang lain bersandar. Seorang aktivis tanpa kefahaman mungkin penuh tenaga namun kosong arah. Seorang aktivis dengan kefahaman mendalam mengubah setiap tindakan menjadi ibadah dan setiap langkah menjadi sumbangan kepada misi agung Islam.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-text">Disarikan daripada Bab 2 · Murabbi Aktivis: Menuju Kesatuan Fikrah Aktivis Islam · Dr. Yusuf Al-Qardhawi</div>
+  </div>
+
+</div>
+</body>
+</html>
